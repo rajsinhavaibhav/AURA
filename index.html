@@ -84,6 +84,14 @@ input:focus{outline:0;border-color:var(--ac)}
 .tbl th{font:700 13px var(--bf);letter-spacing:.1em;text-transform:uppercase;color:var(--mu);background:var(--t4)}.tbl th:last-child{color:var(--ac)}.tbl td:first-child{color:var(--mu)}.tbl td:last-child{font-weight:700}
 .price{font:600 clamp(72px,11vw,132px)/1 var(--hf);color:var(--ac)}.price small{font-size:.3em;color:var(--mu)}
 .chips{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}.chips span{background:var(--card);padding:9px 18px;border-radius:99px;font-weight:500;font-size:15px;transition:background .2s}.chips span:hover{background:var(--t2)}
+#order .stage{background:var(--t2)}
+.box{background:var(--card);border-radius:var(--r);padding:28px 32px;margin-bottom:24px}.box h3{font-size:22px;margin-bottom:10px}
+.acc{display:grid;gap:10px;margin-top:6px}.acc span{display:flex;justify-content:space-between;gap:16px;background:var(--in);padding:12px 18px;border-radius:16px;font-size:15px}
+.acc em{font-style:normal;color:var(--mu);text-align:right;word-break:break-all}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:8px 0 18px;font-weight:700}.tot span{font:600 clamp(30px,4vw,40px) var(--hf);color:var(--ac)}
+.err{color:var(--ac);font-size:15px;font-weight:700;min-height:26px;margin-bottom:10px}
+.fine{color:var(--mu);font-size:14px;margin-top:16px}
+@media(max-width:600px){.box{padding:24px 22px}}
 footer{padding:48px 0;color:var(--mu);font-size:15px}footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 @media(max-width:860px){.split,.grid3,.steps,.two,.per{grid-template-columns:1fr}.split{gap:56px}.sec{min-height:0;padding:64px 0}.card{padding:30px}#create .split>div:first-child{padding:32px 26px}.board{grid-template-rows:repeat(4,104px)}.btns .btn{width:100%}nav{padding:0 6px 0 16px}nav li a{padding:8px 10px;font-size:14px}.logo{font-size:18px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -168,7 +176,42 @@ nav{padding:0 6px 0 18px}.logo{font-size:17px}nav ul{gap:2px}nav li a{padding:8p
 <div data-enter="2"><p class="eyebrow">Your keychain is ready</p><h2 id="rn"></h2>
 <p id="rnote" style="color:var(--mu);max-width:520px"></p><div class="chips" id="rchips"></div>
 <dl class="det" id="rdet"></dl>
-<div class="btns"><button class="btn" id="dl" type="button">Download design</button><a class="btn ghost" href="#create">Edit details</a></div></div>
+<div class="btns"><a class="btn" href="#order">Place your order</a><button class="btn ghost" id="dl" type="button">Download design</button><a class="btn ghost" href="#create">Edit details</a></div></div>
+</div></section></div>
+
+<!-- ORDER -->
+<div class="page" id="order">
+<section class="sec first"><div class="wrap split" style="align-items:start">
+<div data-enter><div class="stage"><svg id="osv" viewBox="0 0 300 520" role="img" aria-label="Your keychain, ready to order"></svg></div>
+<p class="hint">This is exactly the piece we will make.</p></div>
+<div data-enter="2">
+<div id="ofm">
+<p class="eyebrow">Place your order</p><h2 id="on"></h2>
+<div class="box"><h3>About you</h3><p id="onote" style="color:var(--mu)"></p><div class="chips" id="ochips"></div></div>
+<div class="box"><h3>Your QR opens</h3><div class="acc" id="oacc"></div></div>
+<dl class="det" id="odet" style="margin:0 0 24px"></dl>
+<div class="box"><h3>Delivery details</h3><div class="form">
+<label>Full name<input id="oname" autocomplete="name" maxlength="40"></label>
+<div class="two"><label>Mobile number<input id="ophone" type="tel" inputmode="numeric" maxlength="10" placeholder="10 digits" autocomplete="tel-national"></label><label>Quantity<input id="oqty" type="number" min="1" max="10" value="1"></label></div>
+<label>Address<input id="oadr" autocomplete="street-address" placeholder="House, street, area" maxlength="120"></label>
+<div class="two"><label>City<input id="ocity" autocomplete="address-level2" maxlength="40"></label><label>PIN code<input id="opin" inputmode="numeric" maxlength="6" autocomplete="postal-code"></label></div>
+<div><p style="font-size:14px;color:var(--mu);font-weight:500;margin-bottom:10px">Payment</p><div class="per" id="opay">
+<input type="radio" name="pay" id="pay0" value="Cash on delivery" checked><label for="pay0"><b>Cash on delivery</b><em>Pay when it arrives</em></label>
+<input type="radio" name="pay" id="pay1" value="UPI"><label for="pay1"><b>UPI</b><em>Pay by UPI</em></label></div></div>
+</div></div>
+<div class="tot"><p>Total</p><span id="otot"></span></div>
+<p class="err" id="oerr" role="alert"></p>
+<div class="btns"><button class="btn" id="opl" type="button">Place order</button><a class="btn ghost" href="#keychain">Back</a></div>
+<p class="fine">Free delivery across India. Check everything once: the QR on your keychain cannot be changed after it is made.</p>
+</div>
+<div id="odone" hidden>
+<p class="eyebrow">Order placed</p><h2 id="odid"></h2>
+<p id="odmsg" style="color:var(--mu);max-width:520px"></p>
+<dl class="det" id="odsum"></dl>
+<div class="btns"><button class="btn" id="ocopy" type="button">Copy order details</button><button class="btn ghost" id="odl" type="button">Download design</button></div>
+<p class="fine" id="ocmsg" role="status"></p>
+</div>
+</div>
 </div></section></div>
 
 <!-- STORY -->
@@ -204,10 +247,10 @@ nav{padding:0 6px 0 18px}.logo{font-size:17px}nav ul{gap:2px}nav li a{padding:8p
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
-const P=['home','create','keychain','story'];
-function route(){let h=(location.hash||'#home').slice(1);if(!P.includes(h))h='home';if(h==='keychain'&&!window.made){location.hash='#create';return}
+const P=['home','create','keychain','order','story'];
+function route(){let h=(location.hash||'#home').slice(1);if(!P.includes(h))h='home';if((h==='keychain'||h==='order')&&!window.made){location.hash='#create';return}
 P.forEach(p=>document.getElementById(p).classList.toggle('show',p===h));
-document.querySelectorAll('nav li a').forEach(a=>a.classList.toggle('on',a.dataset.p===(h==='keychain'?'create':h)));scrollTo(0,0)}
+document.querySelectorAll('nav li a').forEach(a=>a.classList.toggle('on',a.dataset.p===((h==='keychain'||h==='order')?'create':h)));scrollTo(0,0)}
 addEventListener('hashchange',route);route();
 const COL={Wine:'#8e2a45',Indigo:'#5a4bbf',Gold:'#cfa44a',Emerald:'#2f9a82',Pink:'#e0709b',Teal:'#1f8f97',Black:'#2b2b30'};
 const PER={intro:{n:'Introvert',c:'The Owl',s:'Hexagon · Tear',col:'Wine'},ambi:{n:'Ambivert',c:'The Fox',s:'Oval · Star',col:'Indigo'},extro:{n:'Extrovert',c:'The Sun-Lion',s:'Shield · Sun',col:'Gold'}};
@@ -262,6 +305,31 @@ const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 function show(){const n=$('n').value.trim(),v=PER[per],o=NOTE[per],s=v.s.split(' · '),acc=Object.keys(NM).filter(k=>$(k).value.trim()).map(k=>`${NM[k]}: ${esc($(k).value.trim())}`);
 $('rk').innerHTML=art('g2');$('rn').textContent=`${n}, you are ${v.c}.`;$('rnote').textContent=o.p(n);
 $('rchips').innerHTML=o.t.map(x=>`<span>${x}</span>`).join('');
-$('rdet').innerHTML=`<dt>Name</dt><dd>${esc(n)}</dd><dt>Personality</dt><dd>${v.n} · ${v.c}</dd><dt>Plate</dt><dd>${s[0]} plate with a ${s[1].toLowerCase()} symbol</dd><dt>Colour</dt><dd><i class="dot" style="background:${base}"></i>${base.toUpperCase()}</dd><dt>QR opens</dt><dd>${acc.join('<br>')}</dd>`}
+$('rdet').innerHTML=`<dt>Name</dt><dd>${esc(n)}</dd><dt>Personality</dt><dd>${v.n} · ${v.c}</dd><dt>Plate</dt><dd>${s[0]} plate with a ${s[1].toLowerCase()} symbol</dd><dt>Colour</dt><dd><i class="dot" style="background:${base}"></i>${base.toUpperCase()}</dd><dt>QR opens</dt><dd>${acc.join('<br>')}</dd>`;fillOrder()}
+const PRICE=1799,INR=n=>'\u20b9'+n.toLocaleString('en-IN');
+const qty=()=>Math.max(1,Math.min(10,parseInt($('oqty').value)||1));
+const tot=()=>{$('otot').textContent=INR(qty()*PRICE)};
+function fillOrder(){const n=$('n').value.trim(),v=PER[per],o=NOTE[per],s=v.s.split(' \u00b7 ');
+$('osv').innerHTML=art('g3');$('on').textContent=`Almost yours, ${n}.`;$('onote').textContent=o.p(n);
+$('ochips').innerHTML=o.t.map(x=>`<span>${x}</span>`).join('');
+$('oacc').innerHTML=Object.keys(NM).filter(k=>$(k).value.trim()).map(k=>`<span><b>${NM[k]}</b><em>${esc(k==='li'?$(k).value.trim():'@'+clean($(k).value))}</em></span>`).join('');
+$('odet').innerHTML=`<dt>Character</dt><dd>${v.c} (${v.n})</dd><dt>Plate</dt><dd>${s[0]} plate, ${s[1].toLowerCase()} symbol</dd><dt>Colour</dt><dd><i class="dot" style="background:${base}"></i>${base.toUpperCase()}</dd><dt>Price</dt><dd>${INR(PRICE)} each</dd>`;
+if(!$('oname').value)$('oname').value=n;
+$('ofm').hidden=false;$('odone').hidden=true;$('oerr').textContent='';tot()}
+$('oqty').oninput=tot;$('odl').onclick=()=>$('dl').click();
+let ORD='';
+const bad=(m,i)=>{$('oerr').textContent=m;$(i).focus()};
+$('opl').onclick=()=>{const g=i=>$(i).value.trim();
+if(g('oname').length<2)return bad('Add the name for delivery.','oname');
+if(!/^[6-9]\d{9}$/.test(g('ophone')))return bad('Enter a valid 10-digit mobile number.','ophone');
+if(g('oadr').length<6)return bad('Add your full address.','oadr');
+if(g('ocity').length<2)return bad('Add your city.','ocity');
+if(!/^\d{6}$/.test(g('opin')))return bad('Enter a 6-digit PIN code.','opin');
+const q=qty(),v=PER[per],pay=document.querySelector('#opay input:checked').value,id='AURA-'+Math.floor(100000+Math.random()*900000);
+ORD=['Order '+id,q+' x AURA Keychain, '+v.c+' ('+v.s+'), colour '+base.toUpperCase(),'Name on keychain: '+$('n').value.trim(),'Total: '+INR(q*PRICE)+' ('+pay+')','Deliver to: '+g('oname')+', '+g('oadr')+', '+g('ocity')+' '+g('opin')+', phone '+g('ophone'),'QR page: '+profileURL()].join('\n');
+$('odid').textContent=id;$('odmsg').textContent=`Thank you, ${g('oname')}. Your ${v.c} keychain order is placed. Keep this order ID and copy the details below for your records.`;
+$('odsum').innerHTML=`<dt>Items</dt><dd>${q} \u00d7 ${v.c} keychain</dd><dt>Total</dt><dd>${INR(q*PRICE)}</dd><dt>Payment</dt><dd>${esc(pay)}</dd><dt>Deliver to</dt><dd>${esc(g('oname'))}<br>${esc(g('oadr'))}<br>${esc(g('ocity'))} ${esc(g('opin'))}</dd>`;
+$('ocmsg').textContent='';$('ofm').hidden=true;$('odone').hidden=false;scrollTo(0,0)};
+$('ocopy').onclick=async()=>{try{await navigator.clipboard.writeText(ORD);$('ocmsg').textContent='Order details copied.'}catch(e){$('ocmsg').textContent='Could not copy. Take a screenshot of this page instead.'}};
 sync();draw();
 </script></body></html>
