@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Tap an account to open it.">
+<title>Profile · AURA</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f2ec;--card:#fffdfa;--tx:#2b2024;--mu:#5f5259;--line:#2b202420;--ac:#8e2a45;--ac2:#701c35;--on:#fff;--in:#f0e9df;--t1:#f3d8d0;--t2:#f3e6c0;--t3:#d8e3d4;--t4:#ebe1d3;--hf:'Fraunces',Georgia,serif;--bf:'DM Sans',system-ui,sans-serif;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#171214;--card:#221b1e;--tx:#f4ebe6;--mu:#bbada7;--line:#ffffff1f;--ac:#d2587a;--ac2:#e0708f;--on:#1c0e13;--in:#2d2428;--t1:#3d2429;--t2:#3a3220;--t3:#1f2e28;--t4:#2c2621;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#171214;--card:#221b1e;--tx:#f4ebe6;--mu:#bbada7;--line:#ffffff1f;--ac:#d2587a;--ac2:#e0708f;--on:#1c0e13;--in:#2d2428;--t1:#3d2429;--t2:#3a3220;--t3:#1f2e28;--t4:#2c2621;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{height:100%}body{min-height:100%;background:var(--bg);color:var(--tx);font:400 17px/1.7 var(--bf);overflow-x:hidden;overflow-wrap:break-word;display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:inherit;text-decoration:none}
+.top{display:flex;justify-content:center;padding:28px 0 0}
+.logo{font:600 23px var(--hf);display:flex;align-items:center;gap:10px}.logo::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--ac)}
+main{width:min(560px,100% - 80px);margin:0 auto;flex:1;display:flex;flex-direction:column;justify-content:center;padding:56px 0;text-align:center;animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.eyebrow{align-self:center;padding:6px 16px;border-radius:99px;background:var(--t2);font:700 13px var(--bf);letter-spacing:.08em;text-transform:uppercase;margin-bottom:22px}
+h1{font:600 clamp(40px,11vw,76px)/1.05 var(--hf);letter-spacing:-.02em;overflow-wrap:anywhere}
+.sub{color:var(--mu);margin:16px 0 40px}
+.links{display:grid;gap:16px;text-align:left}
+.lk{display:flex;align-items:center;gap:18px;padding:20px 24px;border-radius:28px;transition:transform .2s,box-shadow .2s}
+.lk:hover{transform:translateY(-2px);box-shadow:0 14px 30px #2b202414}.lk:active{transform:scale(.99)}
+.lk:nth-child(4n+1){background:var(--t2)}.lk:nth-child(4n+2){background:var(--t3)}.lk:nth-child(4n+3){background:var(--t1)}.lk:nth-child(4n+4){background:var(--t4)}
+.lk i{flex:none;width:48px;height:48px;border-radius:50%;background:var(--card);display:grid;place-items:center;font:600 16px var(--hf);font-style:normal;color:var(--ac)}
+.lk span{flex:1;min-width:0;display:grid}.lk b{font:600 20px/1.2 var(--hf)}.lk em{font-style:normal;color:var(--mu);font-size:15px}
+.lk svg{flex:none;color:var(--ac);transition:transform .2s}.lk:hover svg{transform:translate(2px,-2px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;margin-top:32px;padding:0 28px;border-radius:99px;font:700 16px var(--bf);background:var(--ac);color:var(--on);transition:transform .15s,background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--ac2)}.btn:active{transform:scale(.98)}
+.note{color:var(--mu);font-size:15px;margin-top:24px}
+footer{text-align:center;padding:0 0 40px;color:var(--mu);font-size:15px}
+@media(max-width:380px){main{width:calc(100% - 64px)}.lk{padding:16px 18px;gap:14px}.lk i{width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="top"><span class="logo">AURA</span></div>
+<main>
+<p class="eyebrow">Scan to connect</p>
+<h1 id="nm"></h1>
+<p class="sub">Tap an account to open it.</p>
+<div class="links" id="ls"></div>
+<p class="note" id="nt" hidden></p>
+<a class="btn" href="./">Make your own keychain</a>
+</main>
+<footer>AURA Keychain</footer>
+<script>
+const $=i=>document.getElementById(i),E=encodeURIComponent;
+const cl=v=>(v||'').trim().replace(/^@/,'');
+const NET=[
+{k:'ig',n:'Instagram',m:'Ig',u:v=>'https://instagram.com/'+E(v),s:v=>'@'+v},
+{k:'sc',n:'Snapchat',m:'Sc',u:v=>'https://snapchat.com/add/'+E(v),s:v=>'@'+v},
+{k:'li',n:'LinkedIn',m:'in',u:v=>/^https:\/\//i.test(v)?v:'https://linkedin.com/in/'+E(v),s:v=>v.replace(/^https:\/\/(www\.)?/i,'')},
+{k:'yt',n:'YouTube',m:'Yt',u:v=>'https://youtube.com/@'+E(v),s:v=>'@'+v},
+{k:'x',n:'X',m:'X',u:v=>'https://x.com/'+E(v),s:v=>'@'+v}];
+let Q=new URLSearchParams(location.search||location.hash.replace(/^#/,''));
+let name=(Q.get('n')||'').trim(),have=NET.filter(o=>cl(Q.get(o.k)));
+const demo=!name&&!have.length;
+if(demo){name='Your Name';Q=new URLSearchParams('ig=yourhandle&sc=yourhandle&li=yourname&yt=yourhandle&x=yourhandle');have=NET}
+document.title=name+' · AURA';$('nm').textContent=name;
+const AR='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+have.forEach(o=>{const v=cl(Q.get(o.k)),a=document.createElement('a');a.className='lk';a.href=o.u(v);
+a.innerHTML='<i></i><span><b></b><em></em></span>'+AR;
+a.querySelector('i').textContent=o.m;a.querySelector('b').textContent=o.n;a.querySelector('em').textContent=o.s(v);$('ls').append(a)});
+if(demo||!have.length){$('nt').hidden=false;$('nt').textContent=demo?'This is a sample. A scanned keychain shows its owner’s own name and accounts here.':'No accounts have been added yet.'}
+</script></body></html>
