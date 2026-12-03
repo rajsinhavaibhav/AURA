@@ -111,6 +111,10 @@ nav{padding:0 6px 0 18px}.logo{font-size:17px}nav ul{gap:2px}nav li a{padding:8p
 .tbl td:nth-child(2)::before{content:"Ordinary: ";font-weight:700}.tbl td:nth-child(3)::before{content:"AURA: ";color:var(--ac);font-weight:700}
 }
 @media(max-width:380px){.logo{font-size:0}nav li a{padding:8px 7px}}
+
+.faq{max-width:780px;display:grid;gap:12px}.faq details{background:var(--card);border-radius:22px;padding:0 26px;transition:transform .2s,box-shadow .2s}.faq details:hover{transform:translateY(-2px);box-shadow:0 14px 30px #2b202414}
+.faq summary{cursor:pointer;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;font:700 18px var(--bf);list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";font-size:28px;color:var(--ac)}.faq details[open] summary::after{content:"\2212"}.faq summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px;border-radius:12px}.faq p{padding:0 0 22px;color:var(--mu)}
+footer .wrap{align-items:center}footer nav,footer .fc{display:flex;gap:6px 22px;flex-wrap:wrap;align-items:center}footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--tx);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 78%/0 1.5px no-repeat;transition:background-size .25s}footer a:hover{background-size:100% 1.5px}
 </style></head><body>
 <header><div class="wrap"><nav>
 <a class="logo" href="#home">AURA</a>
@@ -238,12 +242,22 @@ nav{padding:0 6px 0 18px}.logo{font-size:17px}nav ul{gap:2px}nav li a{padding:8p
 <p class="lead" style="margin-bottom:0">A fully personalised AURA Keychain costs less than ₹2,000. It is an accessory and a shareable profile in one, made for fests, interviews and hackathons.</p></div>
 <div><h2>What’s next</h2><div class="chips"><span>NFC tap-to-share</span><span>Editable dynamic QR</span><span>Scan analytics</span><span>Recycled brass finishes</span><span>LED module</span></div>
 <p style="color:var(--mu);margin-top:28px">Premium metal built to last. Your own design, symbol and QR. Any phone camera can scan it.</p></div></div></section>
+<section class="sec" id="faq"><div class="wrap"><p class="eyebrow">Questions</p><h2>Before you order.</h2>
+<div class="faq">
+<details><summary>How does the QR work?</summary><p>Scan it with any phone camera. It opens a page with the social handles you chose, each one a button.</p></details>
+<details><summary>How long does delivery take?</summary><p>Delivery takes 7 to 10 days after you place your order.</p></details>
+<details><summary>How do I pay?</summary><p>Choose Cash on delivery or UPI when you order.</p></details>
+<details><summary>Can I cancel my order?</summary><p>Yes, within 24 hours of placing it. Message us on WhatsApp or email with your order ID.</p></details>
+<details><summary>What if my keychain is defective?</summary><p>We replace it or refund you. Message us with your order ID. See the <a href="policies.html#refunds" style="color:var(--ac);font-weight:700">Refund &amp; Shipping</a> page.</p></details>
+<details><summary>Can I change my handles after ordering?</summary><p>Not yet. Your handles are saved into the QR, so check them before you order.</p></details>
+<details><summary>How many can I order at once?</summary><p>Between 1 and 10 keychains per order.</p></details>
+</div></div></section>
 <section class="sec"><div class="wrap center"><p class="eyebrow">AURA Keychain</p><h2>Scan. Connect. Be remembered.</h2>
 <p class="lead">One keychain, every profile. Design yours in a minute.</p>
 <div class="btns" style="justify-content:center"><a class="btn" href="#create">Make yours</a></div></div></section>
 </div>
 </main>
-<footer><div class="wrap"><span>AURA Keychain</span><span>Keylink</span></div></footer>
+<footer><div class="wrap"><span>© AURA Keychain</span><nav aria-label="Policies"><a href="policies.html#refunds">Refund &amp; Shipping</a><a href="policies.html#privacy">Privacy</a><a href="policies.html#terms">Terms</a></nav><span class="fc"><a href="mailto:aurakeylink@gmail.com">aurakeylink@gmail.com</a><a href="tel:+917540008916">+91 75400 08916</a></span></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
