@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Orders · AURA Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f2ec;--card:#fffdfa;--tx:#2b2024;--mu:#5f5259;--line:#2b202424;--ac:#8e2a45;--ac2:#701c35;--on:#fff;--in:#f0e9df;--t1:#f3d8d0;--t2:#f3e6c0;--t3:#d8e3d4;--t4:#e4dccf;--hf:'Fraunces',Georgia,serif;--bf:'DM Sans',system-ui,sans-serif;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#171214;--card:#221b1e;--tx:#f4ebe6;--mu:#bbada7;--line:#ffffff24;--ac:#d2587a;--ac2:#e0708f;--on:#1c0e13;--in:#2d2428;--t1:#4a2a30;--t2:#453b22;--t3:#25382f;--t4:#39322b;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--tx);font:400 16px/1.5 var(--bf);padding-top:env(safe-area-inset-top,0px);min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+.bar{display:flex;align-items:center;justify-content:space-between;width:min(1120px,100% - 48px);margin:0 auto;padding:20px 0}
+.logo{font:600 22px var(--hf);display:flex;align-items:center;gap:10px}.logo::before{content:"";width:13px;height:13px;border-radius:50%;background:var(--ac)}.logo small{font:700 12px var(--bf);letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.wrap{width:min(1120px,100% - 48px);margin:0 auto;padding:12px 0 56px}
+h1{font:600 clamp(30px,5vw,44px)/1.1 var(--hf);letter-spacing:-.01em}
+.mu{color:var(--mu);font-size:14px}
+.btn{min-height:44px;padding:0 20px;border:0;border-radius:99px;background:var(--ac);color:var(--on);font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:transform .15s,background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--ac2)}.btn:active{transform:scale(.98)}.btn:disabled{opacity:.6;pointer-events:none}
+.btn.g{background:transparent;color:var(--tx);box-shadow:inset 0 0 0 1.5px var(--line)}.btn.g:hover{background:var(--in)}
+.btn.d{background:transparent;color:#b3261e;box-shadow:inset 0 0 0 1.5px #b3261e55}.btn.d:hover{background:#b3261e14}
+#login{max-width:420px;margin:12vh auto 0;background:var(--card);border-radius:28px;padding:36px;display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input,select{min-height:48px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--in);width:100%}
+input:focus-visible,button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.err{color:#b3261e;font-size:14px;min-height:20px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:8px 0 24px}
+.ctl{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+.tab{min-height:44px;padding:0 16px;border:0;border-radius:99px;background:var(--card);cursor:pointer;font-weight:500;transition:transform .15s}
+.tab:hover{transform:translateY(-2px)}.tab[aria-pressed=true]{background:var(--tx);color:var(--bg)}.tab b{margin-left:6px;opacity:.7}
+#q{max-width:260px}
+.list{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:1.1fr 1.3fr 1.3fr .9fr auto;gap:16px;align-items:center;text-align:left;width:100%;padding:18px 22px;border:0;border-radius:24px;background:var(--card);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.row:hover{transform:translateY(-2px);box-shadow:0 14px 30px #2b202414}
+.row span{display:grid;min-width:0}.row b{font-weight:700;overflow-wrap:anywhere}.row em{font-style:normal;color:var(--mu);font-size:14px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line);vertical-align:-2px;margin-left:8px}
+.pill{padding:5px 14px;border-radius:99px;font-size:14px;font-weight:700;white-space:nowrap}.pill::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:8px}
+.s-new{background:var(--t1)}.s-making{background:var(--t2)}.s-shipped{background:var(--t3)}.s-delivered{background:var(--t4)}.s-cancelled{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--mu)}
+.empty{padding:48px 24px;text-align:center;color:var(--mu);background:var(--card);border-radius:24px}
+#sc{position:fixed;inset:0;background:#0006;z-index:20}
+#pn{position:fixed;top:0;right:0;bottom:0;width:min(500px,100%);background:var(--bg);z-index:21;overflow:auto;padding:calc(24px + env(safe-area-inset-top,0px)) 28px 40px;display:grid;gap:22px;align-content:start;animation:in .25s ease both}
+@keyframes in{from{transform:translateX(24px);opacity:0}}
+#pn[hidden],#sc[hidden],[hidden]{display:none!important}
+.ph{display:flex;justify-content:space-between;align-items:start;gap:12px}
+h2{font:600 28px/1.15 var(--hf)}h3{font:700 13px var(--bf);letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin-bottom:10px}
+.box{background:var(--card);border-radius:22px;padding:20px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg button{min-height:44px;padding:0 16px;border-radius:99px;border:1.5px solid var(--line);background:transparent;cursor:pointer;font-weight:500;transition:transform .15s}
+.seg button:hover{transform:translateY(-2px)}.seg button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:700}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px}dt{color:var(--mu)}dd{font-weight:500;overflow-wrap:anywhere}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+#qc{width:168px;height:168px;image-rendering:pixelated;border-radius:12px;border:1px solid var(--line);display:block;margin-bottom:12px}
+a.ln{color:var(--ac);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:820px){.row{grid-template-columns:1fr 1fr;row-gap:12px}.row .pill{justify-self:start}#q{max-width:none;width:100%}}
+@media(max-width:560px){#pn{padding-left:20px;padding-right:20px}#login{padding:28px 22px;margin-top:6vh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header class="bar"><span class="logo">AURA <small>Admin</small></span>
+<div class="acts" id="tools" hidden><button class="btn g" id="rf" type="button">Refresh</button><button class="btn g" id="so" type="button">Sign out</button></div></header>
+<main class="wrap">
+<form id="login"><h1>Sign in</h1><p class="mu">Orders are private. Use the admin account you made in Supabase.</p>
+<label>Email<input id="em" type="email" autocomplete="username" required></label>
+<label>Password<input id="pw" type="password" autocomplete="current-password" required></label>
+<p class="err" id="le" role="alert"></p><button class="btn" id="lb" type="submit">Sign in</button></form>
+<section id="app" hidden>
+<div class="head"><div><h1>Orders</h1><p class="mu" id="up"></p></div><button class="btn g" id="csv" type="button">Download all as CSV</button></div>
+<div class="ctl"><div class="tabs" id="tabs"></div><input id="q" type="search" placeholder="Search name, phone, city, order ID" aria-label="Search orders"></div>
+<div class="list" id="ls"></div></section></main>
+<div id="sc" hidden></div>
+<aside id="pn" role="dialog" aria-modal="true" aria-labelledby="pt" hidden></aside>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+const SB='https://ojuvqzyhlaxzvlabbcbh.supabase.co',K='sb_publishable_1nJccaOCNPsuQHUeyWzplg_uVN256tp';
+const $=i=>document.getElementById(i),E=encodeURIComponent;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'\u20b9'+Number(n||0).toLocaleString('en-IN');
+const when=d=>new Date(d).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+const ST=[['new','New'],['making','Making'],['shipped','Shipped'],['delivered','Delivered'],['cancelled','Cancelled']],SL=Object.fromEntries(ST);
+const NET={ig:['Instagram',v=>'https://instagram.com/'+E(v)],sc:['Snapchat',v=>'https://snapchat.com/add/'+E(v)],li:['LinkedIn',v=>/^https:\/\//i.test(v)?v:'https://linkedin.com/in/'+E(v)],yt:['YouTube',v=>'https://youtube.com/@'+E(v)],x:['X',v=>'https://x.com/'+E(v)]};
+let S=null,O=[],F='all',cur=null,opener=null;
+try{S=JSON.parse(localStorage.getItem('aura_s'))}catch(e){}
+const keep=s=>{S=s;try{s?localStorage.setItem('aura_s',JSON.stringify(s)):localStorage.removeItem('aura_s')}catch(e){}};
+async function auth(body,g){const r=await fetch(SB+'/auth/v1/token?grant_type='+g,{method:'POST',headers:{apikey:K,'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw new Error(j.error_description||j.msg||'Sign in failed');return{at:j.access_token,rt:j.refresh_token}}
+async function api(path,opt={},again=true){const r=await fetch(SB+'/rest/v1/'+path,{...opt,headers:{apikey:K,Authorization:'Bearer '+S.at,'Content-Type':'application/json',...opt.headers}});
+if(r.status===401&&again){try{keep(await auth({refresh_token:S.rt},'refresh_token'))}catch(e){out();throw e}return api(path,opt,false)}
+if(!r.ok)throw new Error('Request failed ('+r.status+')');const t=await r.text();return t?JSON.parse(t):null}
+$('login').onsubmit=async e=>{e.preventDefault();$('le').textContent='';$('lb').disabled=true;try{keep(await auth({email:$('em').value.trim(),password:$('pw').value},'password'));$('pw').value='';show()}catch(x){$('le').textContent=x.message}$('lb').disabled=false};
+function out(){keep(null);O=[];closeP();$('app').hidden=$('tools').hidden=true;$('login').hidden=false}
+function show(){$('login').hidden=true;$('app').hidden=$('tools').hidden=false;load()}
+async function load(){try{O=await api('orders?select=*&order=created_at.desc&limit=1000');$('up').textContent='Updated '+new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})+' · refreshes every minute';draw()}catch(e){$('up').textContent='Could not load orders. '+e.message}}
+function draw(){const q=$('q').value.trim().toLowerCase(),c={all:O.length};ST.forEach(s=>c[s[0]]=O.filter(o=>o.status===s[0]).length);
+document.title=(c.new?'('+c.new+' new) ':'')+'Orders · AURA Admin';
+$('tabs').innerHTML=[['all','All']].concat(ST).map(s=>`<button class="tab" type="button" data-f="${s[0]}" aria-pressed="${F===s[0]}">${s[1]}<b>${c[s[0]]}</b></button>`).join('');
+const L=O.filter(o=>(F==='all'||o.status===F)&&(!q||[o.customer_name,o.phone,o.city,o.order_code].join(' ').toLowerCase().includes(q)));
+$('ls').innerHTML=L.length?L.map(o=>{const col=/^#[0-9a-f]{6}$/i.test(o.plate_color)?o.plate_color:'#ccc';return`<button class="row" type="button" data-id="${esc(o.id)}"><span><b>${esc(o.order_code)}</b><em>${when(o.created_at)}</em></span><span><b>${esc(o.customer_name)}</b><em>${esc(o.city)}</em></span><span><b>${o.quantity} \u00d7 ${esc(o.personality||'Keychain')}<i class="dot" style="background:${col}"></i></b><em>${esc(o.keychain_name)}</em></span><span><b>${inr(o.total_inr)}</b><em>${esc(o.payment_method)}</em></span><span class="pill s-${esc(o.status)}">${esc(SL[o.status]||o.status)}</span></button>`}).join(''):`<p class="empty">${O.length?'No orders match.':'No orders yet. If you expect some, run the admin SQL from the setup steps and refresh.'}</p>`}
+$('tabs').onclick=e=>{const b=e.target.closest('[data-f]');if(b){F=b.dataset.f;draw()}};
+$('q').oninput=draw;$('rf').onclick=load;$('so').onclick=async()=>{try{await fetch(SB+'/auth/v1/logout',{method:'POST',headers:{apikey:K,Authorization:'Bearer '+S.at}})}catch(e){}out()};
+$('ls').onclick=e=>{const b=e.target.closest('[data-id]');if(b)openP(b.dataset.id,b)};
+function qrCanvas(t){const q=qrcode(0,'M');q.addData(t);q.make();const n=q.getModuleCount(),s=20,m=2,c=document.createElement('canvas');c.width=c.height=(n+2*m)*s;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect((k+m)*s,(r+m)*s,s,s);c.id='qc';return c}
+function save(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2e3)}
+function sheet(o){const h=o.handles||{};return['Order '+o.order_code,o.quantity+' x AURA Keychain, '+o.personality,'Name on keychain: '+o.keychain_name,'Plate: '+o.plate_style+' plate, '+o.symbol+' symbol, colour '+o.plate_color,'QR page: '+o.profile_url,'Total: '+inr(o.total_inr)+' ('+o.payment_method+')','Deliver to: '+o.customer_name+', '+o.address+', '+o.city+' '+o.pin_code+', phone '+o.phone].join('\n')}
+function openP(id,from){cur=O.find(o=>o.id===id);if(!cur)return;opener=from;renderP();$('sc').hidden=$('pn').hidden=false;$('pc').focus()}
+function renderP(){const o=cur,ph=String(o.phone).replace(/\D/g,''),h=o.handles||{};
+$('pn').innerHTML=`<div class="ph"><div><h2 id="pt">${esc(o.order_code)}</h2><p class="mu">${when(o.created_at)}</p></div><button class="btn g" id="pc" type="button">Close</button></div>
+<div><h3>Status</h3><div class="seg">${ST.map(s=>`<button type="button" data-st="${s[0]}" aria-pressed="${o.status===s[0]}">${s[1]}</button>`).join('')}</div><p class="err" id="pe" role="alert"></p></div>
+<div class="box"><h3>Customer</h3><dl><dt>Name</dt><dd>${esc(o.customer_name)}</dd><dt>Phone</dt><dd>${esc(o.phone)}</dd><dt>Address</dt><dd>${esc(o.address)}<br>${esc(o.city)} ${esc(o.pin_code)}</dd></dl>
+<div class="acts" style="margin-top:16px"><a class="btn" href="tel:+91${ph}">Call</a><a class="btn g" target="_blank" rel="noopener" href="https://wa.me/91${ph}?text=${E('Hi '+o.customer_name+', this is AURA about your order '+o.order_code+'.')}">WhatsApp</a></div></div>
+<div class="box"><h3>Order</h3><dl><dt>Items</dt><dd>${o.quantity} \u00d7 ${esc(o.personality)} keychain</dd><dt>Total</dt><dd>${inr(o.total_inr)}</dd><dt>Payment</dt><dd>${esc(o.payment_method)}</dd></dl></div>
+<div class="box"><h3>Keychain design</h3><dl><dt>Name on it</dt><dd>${esc(o.keychain_name)}</dd><dt>Plate</dt><dd>${esc(o.plate_style)}, ${esc(o.symbol)} symbol</dd><dt>Colour</dt><dd>${esc(o.plate_color)}</dd>${Object.keys(NET).filter(k=>h[k]).map(k=>`<dt>${NET[k][0]}</dt><dd><a class="ln" target="_blank" rel="noopener" href="${esc(NET[k][1](String(h[k])))}">${esc(h[k])}</a></dd>`).join('')}</dl></div>
+<div class="box"><h3>QR for the back</h3><div id="qh"></div><div class="acts"><button class="btn" id="qd" type="button">Download QR</button><button class="btn g" id="cp" type="button">Copy for production</button>${/^https?:\/\//.test(o.profile_url||'')?`<a class="btn g" target="_blank" rel="noopener" href="${esc(o.profile_url)}">Open QR page</a>`:''}</div><p class="mu" id="cm" style="margin-top:10px"></p></div>
+<button class="btn d" id="dl" type="button">Delete this order</button>`;
+if(o.profile_url)$('qh').append(qrCanvas(o.profile_url));
+$('pc').onclick=closeP;
+$('qd').onclick=()=>$('qc')&&$('qc').toBlob(b=>save(o.order_code+'-qr.png',b));
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(sheet(o));$('cm').textContent='Copied.'}catch(e){$('cm').textContent='Could not copy.'}};
+$('dl').onclick=async()=>{if(!confirm('Delete '+o.order_code+' for good?'))return;try{const r=await api('orders?id=eq.'+E(o.id),{method:'DELETE',headers:{Prefer:'return=representation'}});if(!r||!r.length)throw new Error('Not deleted. Run the admin SQL first.');O=O.filter(x=>x.id!==o.id);closeP();draw()}catch(e){$('pe').textContent=e.message}};
+$('pn').querySelectorAll('[data-st]').forEach(b=>b.onclick=async()=>{$('pe').textContent='';try{const r=await api('orders?id=eq.'+E(o.id),{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({status:b.dataset.st})});if(!r||!r.length)throw new Error('Not saved. Run the admin SQL first.');o.status=b.dataset.st;renderP();$('pn').querySelector('[aria-pressed=true]').focus();draw()}catch(e){$('pe').textContent=e.message}})}
+function closeP(){$('sc').hidden=$('pn').hidden=true;cur=null;if(opener&&document.contains(opener))opener.focus()}
+$('sc').onclick=closeP;addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('pn').hidden)closeP()});
+$('csv').onclick=()=>{const cols=['order_code','created_at','status','customer_name','phone','address','city','pin_code','quantity','payment_method','total_inr','keychain_name','personality','plate_color','plate_style','symbol','handles','profile_url'];
+const cell=v=>{let s=v&&typeof v==='object'?JSON.stringify(v):String(v==null?'':v);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};
+save('aura-orders.csv',new Blob(['\ufeff'+[cols.join(',')].concat(O.map(o=>cols.map(c=>cell(o[c])).join(','))).join('\n')],{type:'text/csv'}))};
+setInterval(()=>{if(S&&!document.hidden&&!$('app').hidden)load()},60000);
+if(S)show();
+</script></body></html>
