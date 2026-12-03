@@ -317,17 +317,33 @@ $('odet').innerHTML=`<dt>Character</dt><dd>${v.c} (${v.n})</dd><dt>Plate</dt><dd
 if(!$('oname').value)$('oname').value=n;
 $('ofm').hidden=false;$('odone').hidden=true;$('oerr').textContent='';tot()}
 $('oqty').oninput=tot;$('odl').onclick=()=>$('dl').click();
+const SB_URL='https://ojuvqzyhlaxzvlabbcbh.supabase.co',SB_KEY='sb_publishable_1nJccaOCNPsuQHUeyWzplg_uVN256tp';
+const newCode=()=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return 'AURA-'+(100000+a[0]%900000)};
+async function saveOrder(row){
+for(let t=0;t<3;t++){
+const r=await fetch(SB_URL+'/rest/v1/orders',{method:'POST',headers:{'Content-Type':'application/json','apikey':SB_KEY,'Prefer':'return=minimal'},body:JSON.stringify(row)});
+if(r.ok)return true;
+if(r.status===409){row.order_code=newCode();continue}
+throw new Error('save failed '+r.status)}
+throw new Error('save failed')}
 let ORD='';
 const bad=(m,i)=>{$('oerr').textContent=m;$(i).focus()};
-$('opl').onclick=()=>{const g=i=>$(i).value.trim();
+$('opl').onclick=async()=>{const g=i=>$(i).value.trim();
 if(g('oname').length<2)return bad('Add the name for delivery.','oname');
 if(!/^[6-9]\d{9}$/.test(g('ophone')))return bad('Enter a valid 10-digit mobile number.','ophone');
 if(g('oadr').length<6)return bad('Add your full address.','oadr');
 if(g('ocity').length<2)return bad('Add your city.','ocity');
 if(!/^\d{6}$/.test(g('opin')))return bad('Enter a 6-digit PIN code.','opin');
-const q=qty(),v=PER[per],pay=document.querySelector('#opay input:checked').value,id='AURA-'+Math.floor(100000+Math.random()*900000);
+const q=qty(),v=PER[per],pay=document.querySelector('#opay input:checked').value,id=newCode();
 ORD=['Order '+id,q+' x AURA Keychain, '+v.c+' ('+v.s+'), colour '+base.toUpperCase(),'Name on keychain: '+$('n').value.trim(),'Total: '+INR(q*PRICE)+' ('+pay+')','Deliver to: '+g('oname')+', '+g('oadr')+', '+g('ocity')+' '+g('opin')+', phone '+g('ophone'),'QR page: '+profileURL()].join('\n');
-$('odid').textContent=id;$('odmsg').textContent=`Thank you, ${g('oname')}. Your ${v.c} keychain order is placed. Keep this order ID and copy the details below for your records.`;
+const btn=$('opl'),lbl=btn.textContent;btn.disabled=true;btn.textContent='Placing order...';$('oerr').textContent='';
+const hd={};Object.keys(U).forEach(k=>{const x=clean($(k).value);if(x)hd[k]=x});
+const sp=v.s.split(' \u00b7 ');
+const row={order_code:id,customer_name:g('oname'),phone:g('ophone'),address:g('oadr'),city:g('ocity'),pin_code:g('opin'),quantity:q,payment_method:pay,total_inr:q*PRICE,keychain_name:$('n').value.trim(),personality:v.c,plate_color:base.toUpperCase(),plate_style:sp[0],symbol:sp[1]||'',handles:hd,profile_url:profileURL()};
+try{await saveOrder(row)}catch(e){btn.disabled=false;btn.textContent=lbl;$('oerr').textContent='Sorry, we could not place your order. Check your internet and try again.';return}
+btn.disabled=false;btn.textContent=lbl;
+const id2=row.order_code;ORD=ORD.replace('Order '+id,'Order '+id2);
+$('odid').textContent=id2;$('odmsg').textContent=`Thank you, ${g('oname')}. Your ${v.c} keychain order is placed. Keep this order ID and copy the details below for your records.`;
 $('odsum').innerHTML=`<dt>Items</dt><dd>${q} \u00d7 ${v.c} keychain</dd><dt>Total</dt><dd>${INR(q*PRICE)}</dd><dt>Payment</dt><dd>${esc(pay)}</dd><dt>Deliver to</dt><dd>${esc(g('oname'))}<br>${esc(g('oadr'))}<br>${esc(g('ocity'))} ${esc(g('opin'))}</dd>`;
 $('ocmsg').textContent='';$('ofm').hidden=true;$('odone').hidden=false;scrollTo(0,0)};
 $('ocopy').onclick=async()=>{try{await navigator.clipboard.writeText(ORD);$('ocmsg').textContent='Order details copied.'}catch(e){$('ocmsg').textContent='Could not copy. Take a screenshot of this page instead.'}};
