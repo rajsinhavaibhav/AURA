@@ -114,7 +114,7 @@ nav{padding:0 6px 0 18px}.logo{font-size:17px}nav ul{gap:2px}nav li a{padding:8p
 
 .faq{max-width:780px;display:grid;gap:12px}.faq details{background:var(--card);border-radius:22px;padding:0 26px;transition:transform .2s,box-shadow .2s}.faq details:hover{transform:translateY(-2px);box-shadow:0 14px 30px #2b202414}
 .faq summary{cursor:pointer;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;font:700 18px var(--bf);list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";font-size:28px;color:var(--ac)}.faq details[open] summary::after{content:"\2212"}.faq summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px;border-radius:12px}.faq p{padding:0 0 22px;color:var(--mu)}
-footer .wrap{align-items:center}footer nav,footer .fc{display:flex;gap:6px 22px;flex-wrap:wrap;align-items:center}footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--tx);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 78%/0 1.5px no-repeat;transition:background-size .25s}footer a:hover{background-size:100% 1.5px}
+footer .wrap{align-items:center}@media(max-width:600px){footer .wrap{flex-direction:column;align-items:flex-start;gap:4px}}footer .fl,footer .fc{display:flex;gap:6px 22px;flex-wrap:wrap;align-items:center}footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--tx);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 78%/0 1.5px no-repeat;transition:background-size .25s}footer a:hover{background-size:100% 1.5px}
 </style></head><body>
 <header><div class="wrap"><nav>
 <a class="logo" href="#home">AURA</a>
@@ -257,7 +257,7 @@ footer .wrap{align-items:center}footer nav,footer .fc{display:flex;gap:6px 22px;
 <div class="btns" style="justify-content:center"><a class="btn" href="#create">Make yours</a></div></div></section>
 </div>
 </main>
-<footer><div class="wrap"><span>© AURA Keychain</span><nav aria-label="Policies"><a href="policies.html#refunds">Refund &amp; Shipping</a><a href="policies.html#privacy">Privacy</a><a href="policies.html#terms">Terms</a></nav><span class="fc"><a href="mailto:aurakeylink@gmail.com">aurakeylink@gmail.com</a><a href="tel:+917540008916">+91 75400 08916</a></span></div></footer>
+<footer><div class="wrap"><span>© AURA Keychain</span><div class="fl" role="navigation" aria-label="Policies"><a href="policies.html#refunds">Refund &amp; Shipping</a><a href="policies.html#privacy">Privacy</a><a href="policies.html#terms">Terms</a></div><span class="fc"><a href="mailto:aurakeylink@gmail.com">aurakeylink@gmail.com</a><a href="tel:+917540008916">+91 75400 08916</a></span></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
@@ -362,4 +362,6 @@ $('odsum').innerHTML=`<dt>Items</dt><dd>${q} \u00d7 ${v.c} keychain</dd><dt>Tota
 $('ocmsg').textContent='';$('ofm').hidden=true;$('odone').hidden=false;scrollTo(0,0)};
 $('ocopy').onclick=async()=>{try{await navigator.clipboard.writeText(ORD);$('ocmsg').textContent='Order details copied.'}catch(e){$('ocmsg').textContent='Could not copy. Take a screenshot of this page instead.'}};
 sync();draw();
+
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="policies.html"]');if(!a)return;const[f,h]=a.getAttribute('href').split('#');a.href=f+'?back='+encodeURIComponent(location.hash||'#home')+'#'+h});
 </script></body></html>
