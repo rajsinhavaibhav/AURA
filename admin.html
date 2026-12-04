@@ -50,7 +50,7 @@ h2{font:600 28px/1.15 var(--hf)}h3{font:700 13px var(--bf);letter-spacing:.08em;
 dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px}dt{color:var(--mu)}dd{font-weight:500;overflow-wrap:anywhere}
 .acts{display:flex;gap:10px;flex-wrap:wrap}
 #qc{width:168px;height:168px;image-rendering:pixelated;border-radius:12px;border:1px solid var(--line);display:block;margin-bottom:12px}
-a.ln{color:var(--ac);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#ar{width:min(220px,100%);display:block;margin:0 auto 14px;border-radius:16px;background:#fff}a.ln{color:var(--ac);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:820px){.row{grid-template-columns:1fr 1fr;row-gap:12px}.row .pill{justify-self:start}#q{max-width:none;width:100%}}
 @media(max-width:560px){#pn{padding-left:20px;padding-right:20px}#login{padding:28px 22px;margin-top:6vh}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -87,7 +87,7 @@ if(!r.ok)throw new Error('Request failed ('+r.status+')');const t=await r.text()
 $('login').onsubmit=async e=>{e.preventDefault();$('le').textContent='';$('lb').disabled=true;try{keep(await auth({email:$('em').value.trim(),password:$('pw').value},'password'));$('pw').value='';show()}catch(x){$('le').textContent=x.message}$('lb').disabled=false};
 function out(){keep(null);O=[];closeP();$('app').hidden=$('tools').hidden=true;$('login').hidden=false}
 function show(){$('login').hidden=true;$('app').hidden=$('tools').hidden=false;load()}
-async function load(){try{O=await api('orders?select=*&order=created_at.desc&limit=1000');$('up').textContent='Updated '+new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})+' · refreshes every minute';draw()}catch(e){$('up').textContent='Could not load orders. '+e.message}}
+async function load(){try{O=await api('orders?select=id,order_code,created_at,status,customer_name,phone,address,city,pin_code,quantity,payment_method,total_inr,keychain_name,personality,plate_color,plate_style,symbol,handles,profile_url&order=created_at.desc&limit=1000');$('up').textContent='Updated '+new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'})+' · refreshes every minute';draw()}catch(e){$('up').textContent='Could not load orders. '+e.message}}
 function draw(){const q=$('q').value.trim().toLowerCase(),c={all:O.length};ST.forEach(s=>c[s[0]]=O.filter(o=>o.status===s[0]).length);
 document.title=(c.new?'('+c.new+' new) ':'')+'Orders · AURA Admin';
 $('tabs').innerHTML=[['all','All']].concat(ST).map(s=>`<button class="tab" type="button" data-f="${s[0]}" aria-pressed="${F===s[0]}">${s[1]}<b>${c[s[0]]}</b></button>`).join('');
@@ -98,8 +98,9 @@ $('q').oninput=draw;$('rf').onclick=load;$('so').onclick=async()=>{try{await fet
 $('ls').onclick=e=>{const b=e.target.closest('[data-id]');if(b)openP(b.dataset.id,b)};
 function qrCanvas(t){const q=qrcode(0,'M');q.addData(t);q.make();const n=q.getModuleCount(),s=20,m=2,c=document.createElement('canvas');c.width=c.height=(n+2*m)*s;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.fillStyle='#000';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect((k+m)*s,(r+m)*s,s,s);c.id='qc';return c}
 function save(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2e3)}
+function svgPng(svg,name){const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=900;c.height=1560;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,900,1560);x.drawImage(im,0,0,900,1560);c.toBlob(b=>save(name,b))};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
 function sheet(o){const h=o.handles||{};return['Order '+o.order_code,o.quantity+' x AURA Keychain, '+o.personality,'Name on keychain: '+o.keychain_name,'Plate: '+o.plate_style+' plate, '+o.symbol+' symbol, colour '+o.plate_color,'QR page: '+o.profile_url,'Total: '+inr(o.total_inr)+' ('+o.payment_method+')','Deliver to: '+o.customer_name+', '+o.address+', '+o.city+' '+o.pin_code+', phone '+o.phone].join('\n')}
-function openP(id,from){cur=O.find(o=>o.id===id);if(!cur)return;opener=from;renderP();$('sc').hidden=$('pn').hidden=false;$('pc').focus()}
+function openP(id,from){cur=O.find(o=>o.id===id);if(!cur)return;opener=from;renderP();$('sc').hidden=$('pn').hidden=false;$('pc').focus();if(cur.design_svg===undefined)api('orders?select=design_svg&id=eq.'+E(id)).then(r=>{if(cur&&cur.id===id){cur.design_svg=(r&&r[0]&&r[0].design_svg)||'';renderP();$('pc').focus()}}).catch(()=>{})}
 function renderP(){const o=cur,ph=String(o.phone).replace(/\D/g,''),h=o.handles||{};
 $('pn').innerHTML=`<div class="ph"><div><h2 id="pt">${esc(o.order_code)}</h2><p class="mu">${when(o.created_at)}</p></div><button class="btn g" id="pc" type="button">Close</button></div>
 <div><h3>Status</h3><div class="seg">${ST.map(s=>`<button type="button" data-st="${s[0]}" aria-pressed="${o.status===s[0]}">${s[1]}</button>`).join('')}</div><p class="err" id="pe" role="alert"></p></div>
@@ -107,10 +108,12 @@ $('pn').innerHTML=`<div class="ph"><div><h2 id="pt">${esc(o.order_code)}</h2><p 
 <div class="acts" style="margin-top:16px"><a class="btn" href="tel:+91${ph}">Call</a><a class="btn g" target="_blank" rel="noopener" href="https://wa.me/91${ph}?text=${E('Hi '+o.customer_name+', this is AURA about your order '+o.order_code+'.')}">WhatsApp</a></div></div>
 <div class="box"><h3>Order</h3><dl><dt>Items</dt><dd>${o.quantity} \u00d7 ${esc(o.personality)} keychain</dd><dt>Total</dt><dd>${inr(o.total_inr)}</dd><dt>Payment</dt><dd>${esc(o.payment_method)}</dd></dl></div>
 <div class="box"><h3>Keychain design</h3><dl><dt>Name on it</dt><dd>${esc(o.keychain_name)}</dd><dt>Plate</dt><dd>${esc(o.plate_style)}, ${esc(o.symbol)} symbol</dd><dt>Colour</dt><dd>${esc(o.plate_color)}</dd>${Object.keys(NET).filter(k=>h[k]).map(k=>`<dt>${NET[k][0]}</dt><dd><a class="ln" target="_blank" rel="noopener" href="${esc(NET[k][1](String(h[k])))}">${esc(h[k])}</a></dd>`).join('')}</dl></div>
+${/^<svg[\s>]/.test(o.design_svg||'')?`<div class="box"><h3>Keychain artwork</h3><img id="ar" alt="Keychain design" src="data:image/svg+xml;charset=utf-8,${E(o.design_svg)}"><div class="acts"><button class="btn" id="ad" type="button">Download PNG</button><button class="btn g" id="as" type="button">Download SVG</button></div></div>`:''}
 <div class="box"><h3>QR for the back</h3><div id="qh"></div><div class="acts"><button class="btn" id="qd" type="button">Download QR</button><button class="btn g" id="cp" type="button">Copy for production</button>${/^https?:\/\//.test(o.profile_url||'')?`<a class="btn g" target="_blank" rel="noopener" href="${esc(o.profile_url)}">Open QR page</a>`:''}</div><p class="mu" id="cm" style="margin-top:10px"></p></div>
 <button class="btn d" id="dl" type="button">Delete this order</button>`;
 if(o.profile_url)$('qh').append(qrCanvas(o.profile_url));
 $('pc').onclick=closeP;
+if($('ad')){$('ad').onclick=()=>svgPng(o.design_svg,o.order_code+'-design.png');$('as').onclick=()=>save(o.order_code+'-design.svg',new Blob([o.design_svg],{type:'image/svg+xml'}))}
 $('qd').onclick=()=>$('qc')&&$('qc').toBlob(b=>save(o.order_code+'-qr.png',b));
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(sheet(o));$('cm').textContent='Copied.'}catch(e){$('cm').textContent='Could not copy.'}};
 $('dl').onclick=async()=>{if(!confirm('Delete '+o.order_code+' for good?'))return;try{const r=await api('orders?id=eq.'+E(o.id),{method:'DELETE',headers:{Prefer:'return=representation'}});if(!r||!r.length)throw new Error('Not deleted. Run the admin SQL first.');O=O.filter(x=>x.id!==o.id);closeP();draw()}catch(e){$('pe').textContent=e.message}};
