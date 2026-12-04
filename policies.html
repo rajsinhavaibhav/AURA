@@ -11,7 +11,7 @@ body{background:var(--bg);color:var(--tx);font:400 17px/1.7 var(--bf);padding:en
 .wrap{width:min(1120px,100% - 48px);margin-inline:auto}
 header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;flex-wrap:wrap}
 a{color:var(--ac);font-weight:700;text-underline-offset:3px}a:focus-visible{outline:3px solid var(--ac);outline-offset:3px;border-radius:6px}
-.back{display:inline-flex;align-items:center;min-height:44px;font:600 22px var(--hf);color:var(--tx);text-decoration:none}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;background:var(--ac);color:var(--on);font-weight:700;text-decoration:none;transition:transform .15s,background .2s}.back:hover{transform:translateY(-2px);background:var(--ac2)}.back:active{transform:scale(.98)}.box .back{margin-top:18px}
 nav{display:flex;gap:8px;flex-wrap:wrap}
 nav a{min-height:44px;padding:0 18px;display:inline-flex;align-items:center;border-radius:99px;background:var(--card);color:var(--tx);text-decoration:none;font-weight:500;transition:transform .15s}
 nav a:hover{transform:translateY(-2px)}nav a[aria-current=page]{background:var(--tx);color:var(--bg);font-weight:700}
@@ -24,9 +24,11 @@ p,ul{margin-bottom:14px;color:var(--mu)}ul{padding-left:22px}li{margin-bottom:6p
 .up{font-size:15px;margin:28px 0 0}
 .box{background:var(--card);border-radius:24px;padding:26px 28px;margin-top:40px}.box h2{margin-top:0}.box p{margin:0;color:var(--tx)}
 [hidden]{display:none!important}
+a,p,dd{overflow-wrap:anywhere}a[href^="tel:"]{white-space:nowrap}
+@media(max-width:600px){body{font-size:16px}.wrap{width:calc(100% - 40px)}header .wrap{padding:16px 0 8px}.back{width:100%;justify-content:center}nav{width:100%}nav a{flex:1 1 auto;justify-content:center;padding:0 12px;font-size:15px}main .wrap{padding:24px 0 56px}h2{font-size:22px;margin-top:30px}.box{padding:22px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><div class="wrap"><a class="back" href="index.html">AURA Keychain</a>
+<header><div class="wrap"><a class="back" href="index.html" data-back>← Back to website</a>
 <nav aria-label="Policies"><a href="#refunds">Refund &amp; Shipping</a><a href="#privacy">Privacy</a><a href="#terms">Terms</a></nav></div></header>
 <main><div class="wrap">
 
@@ -36,7 +38,7 @@ p,ul{margin-bottom:14px;color:var(--mu)}ul{padding-left:22px}li{margin-bottom:6p
 <h2>Cancelling an order</h2><p>You can cancel within 24 hours of placing your order. Message us on WhatsApp or email with your order ID. After 24 hours the keychain is already being made, so we can’t cancel it.</p>
 <h2>Defective keychains</h2><p>If your keychain arrives defective, we will replace it or refund you. Message us with your order ID and a photo of the problem, and we will agree the fix with you.</p>
 <h2>What we can’t return</h2><p>Because every keychain is personalised, we can’t accept returns for a change of mind, or for handles, names or colours entered by mistake. Please review your design before you order.</p>
-<div class="box"><h2>Need help?</h2><p>Email <a href="mailto:aurakeylink@gmail.com">aurakeylink@gmail.com</a> or message <a href="https://wa.me/917540008916">+91 75400 08916</a> on WhatsApp. Include your order ID.</p></div><p class="up">Last updated 3 December 2026</p></article>
+<div class="box"><h2>Need help?</h2><p>Email <a href="mailto:aurakeylink@gmail.com">aurakeylink@gmail.com</a> or message <a href="https://wa.me/917540008916">+91 75400 08916</a> on WhatsApp. Include your order ID.</p><a class="back" href="index.html" data-back>← Back to website</a></div><p class="up">Last updated 3 December 2026</p></article>
 
 <article id="privacy" hidden><h1>Privacy Policy</h1>
 <p>This explains what AURA Keychain collects when you order, and what we do with it.</p>
@@ -47,7 +49,7 @@ p,ul{margin-bottom:14px;color:var(--mu)}ul{padding-left:22px}li{margin-bottom:6p
 <h2>Fonts</h2><p>Our pages load fonts from Google Fonts, so Google may receive your IP address when a page loads.</p>
 <h2>How long we keep it</h2><p>We keep order details for as long as we need them to deal with your order and keep our records.</p>
 <h2>Your choices</h2><p>You can ask us to show, correct or delete your details. Email us and include your order ID.</p>
-<div class="box"><h2>Contact</h2><p><a href="mailto:aurakeylink@gmail.com">aurakeylink@gmail.com</a> · <a href="tel:+917540008916">+91 75400 08916</a></p></div><p class="up">Last updated 3 December 2026</p></article>
+<div class="box"><h2>Contact</h2><p><a href="mailto:aurakeylink@gmail.com">aurakeylink@gmail.com</a> · <a href="tel:+917540008916">+91 75400 08916</a></p><a class="back" href="index.html" data-back>← Back to website</a></div><p class="up">Last updated 3 December 2026</p></article>
 
 <article id="terms" hidden><h1>Terms of Use</h1>
 <p>By using this site or placing an order, you agree to these terms.</p>
@@ -56,8 +58,8 @@ p,ul{margin-bottom:14px;color:var(--mu)}ul{padding-left:22px}li{margin-bottom:6p
 <h2>What you may enter</h2><p>Only use handles and names that are yours or that you have permission to use. We may refuse or cancel an order that is unlawful, abusive or misleading.</p>
 <h2>Cancellations, returns and delivery</h2><p>These are set out on the <a href="#refunds">Refund &amp; Shipping</a> page and form part of these terms.</p>
 <h2>Our liability</h2><p>We make every keychain with care. Our responsibility for any order is limited to replacing the keychain or refunding what you paid for it. We are not responsible for what appears on third-party social profiles that your QR links to.</p>
-<h2>Changes</h2><p>We may update these terms and will change the date above when we do. These terms are governed by the laws of India.</p>
-<div class="box"><h2>Contact</h2><p><a href="mailto:aurakeylink@gmail.com">aurakeylink@gmail.com</a> · <a href="tel:+917540008916">+91 75400 08916</a></p></div><p class="up">Last updated 3 December 2026</p></article>
+<h2>Changes</h2><p>We may update these terms and will change the date at the bottom of this page when we do. These terms are governed by the laws of India.</p>
+<div class="box"><h2>Contact</h2><p><a href="mailto:aurakeylink@gmail.com">aurakeylink@gmail.com</a> · <a href="tel:+917540008916">+91 75400 08916</a></p><a class="back" href="index.html" data-back>← Back to website</a></div><p class="up">Last updated 3 December 2026</p></article>
 
 </div></main>
 <script>
@@ -66,4 +68,5 @@ function show(){const h=location.hash.slice(1),id=ids.includes(h)?h:'refunds';
 ids.forEach(i=>{document.getElementById(i).hidden=i!==id;document.querySelector('nav a[href="#'+i+'"]').setAttribute('aria-current',i===id?'page':'false')});
 document.title=document.querySelector('#'+id+' h1').textContent+' \u00b7 AURA Keychain';scrollTo(0,0)}
 addEventListener('hashchange',show);show();
+(()=>{let b=new URLSearchParams(location.search).get('back')||'';if(!/^#[a-z]+$/.test(b))b='';document.querySelectorAll('[data-back]').forEach(a=>a.href='index.html'+b)})();
 </script></body></html>
