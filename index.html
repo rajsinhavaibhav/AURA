@@ -257,7 +257,7 @@ footer .wrap{align-items:center}@media(max-width:600px){footer .wrap{flex-direct
 <div class="btns" style="justify-content:center"><a class="btn" href="#create">Make yours</a></div></div></section>
 </div>
 </main>
-<footer><div class="wrap"><span>© AURA Keychain</span><div class="fl" role="navigation" aria-label="Policies"><a href="policies.html#refunds">Refund &amp; Shipping</a><a href="policies.html#privacy">Privacy</a><a href="policies.html#terms">Terms</a></div><span class="fc"><a href="mailto:aurakeylink@gmail.com">aurakeylink@gmail.com</a><a href="tel:+917540008916">+91 75400 08916</a></span></div></footer>
+<footer><div class="wrap"><span>© AURA Keychain</span><div class="fl" role="navigation" aria-label="Policies"><a href="policies.html#refunds">Refund &amp; Shipping</a><a href="policies.html#privacy">Privacy</a><a href="policies.html#terms">Terms</a><a href="track.html">Track order</a></div><span class="fc"><a href="mailto:aurakeylink@gmail.com">aurakeylink@gmail.com</a><a href="tel:+917540008916">+91 75400 08916</a></span></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
@@ -338,7 +338,7 @@ for(let t=0;t<3;t++){
 const r=await fetch(SB_URL+'/rest/v1/orders',{method:'POST',headers:{'Content-Type':'application/json','apikey':SB_KEY,'Prefer':'return=minimal'},body:JSON.stringify(row)});
 if(r.ok)return true;
 if(r.status===409){row.order_code=newCode();continue}
-throw new Error('save failed '+r.status)}
+if(r.status===400&&row.design_svg){delete row.design_svg;continue}throw new Error('save failed '+r.status)}
 throw new Error('save failed')}
 let ORD='';
 const bad=(m,i)=>{$('oerr').textContent=m;$(i).focus()};
@@ -353,7 +353,7 @@ ORD=['Order '+id,q+' x AURA Keychain, '+v.c+' ('+v.s+'), colour '+base.toUpperCa
 const btn=$('opl'),lbl=btn.textContent;btn.disabled=true;btn.textContent='Placing order...';$('oerr').textContent='';
 const hd={};Object.keys(U).forEach(k=>{const x=clean($(k).value);if(x)hd[k]=x});
 const sp=v.s.split(' \u00b7 ');
-const row={order_code:id,customer_name:g('oname'),phone:g('ophone'),address:g('oadr'),city:g('ocity'),pin_code:g('opin'),quantity:q,payment_method:pay,total_inr:q*PRICE,keychain_name:$('n').value.trim(),personality:v.c,plate_color:base.toUpperCase(),plate_style:sp[0],symbol:sp[1]||'',handles:hd,profile_url:profileURL()};
+const row={order_code:id,customer_name:g('oname'),phone:g('ophone'),address:g('oadr'),city:g('ocity'),pin_code:g('opin'),quantity:q,payment_method:pay,total_inr:q*PRICE,keychain_name:$('n').value.trim(),personality:v.c,plate_color:base.toUpperCase(),plate_style:sp[0],symbol:sp[1]||'',handles:hd,profile_url:profileURL(),design_svg:'<svg xmlns="http://www.w3.org/2000/svg" width="300" height="520" viewBox="0 0 300 520">'+art('g9')+'</svg>'};
 try{await saveOrder(row)}catch(e){btn.disabled=false;btn.textContent=lbl;$('oerr').textContent='Sorry, we could not place your order. Check your internet and try again.';return}
 btn.disabled=false;btn.textContent=lbl;
 const id2=row.order_code;ORD=ORD.replace('Order '+id,'Order '+id2);
