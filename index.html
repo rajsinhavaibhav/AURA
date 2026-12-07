@@ -115,7 +115,7 @@ nav{padding:0 6px 0 18px}.logo{font-size:17px}nav ul{gap:2px}nav li a{padding:8p
 .faq{max-width:780px;display:grid;gap:12px}.faq details{background:var(--card);border-radius:22px;padding:0 26px;transition:transform .2s,box-shadow .2s}.faq details:hover{transform:translateY(-2px);box-shadow:0 14px 30px #2b202414}
 .faq summary{cursor:pointer;min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;font:700 18px var(--bf);list-style:none}.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:"+";font-size:28px;color:var(--ac)}.faq details[open] summary::after{content:"\2212"}.faq summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px;border-radius:12px}.faq p{padding:0 0 22px;color:var(--mu)}
 footer .wrap{align-items:center}@media(max-width:600px){footer .wrap{flex-direction:column;align-items:flex-start;gap:4px}}footer .fl,footer .fc{display:flex;gap:6px 22px;flex-wrap:wrap;align-items:center}footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--tx);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 78%/0 1.5px no-repeat;transition:background-size .25s}footer a:hover{background-size:100% 1.5px}
-</style></head><body>
+</style><script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script></head><body>
 <header><div class="wrap"><nav>
 <a class="logo" href="#home">AURA</a>
 <ul><li><a href="#home" data-p="home">Home</a></li><li><a href="#create" data-p="create">Create</a></li><li><a href="#story" data-p="story">The story</a></li></ul>
@@ -204,7 +204,7 @@ footer .wrap{align-items:center}@media(max-width:600px){footer .wrap{flex-direct
 <input type="radio" name="pay" id="pay1" value="UPI"><label for="pay1"><b>UPI</b><em>Pay by UPI</em></label></div></div>
 </div></div>
 <div class="tot"><p>Total</p><span id="otot"></span></div>
-<p class="err" id="oerr" role="alert"></p>
+<div id="ts" style="min-height:65px;margin:4px 0 12px"></div><p class="err" id="oerr" role="alert"></p>
 <div class="btns"><button class="btn" id="opl" type="button">Place order</button><a class="btn ghost" href="#keychain">Back</a></div>
 <p class="fine">Free delivery across India. Check everything once: the QR on your keychain cannot be changed after it is made.</p>
 </div>
@@ -333,13 +333,14 @@ $('ofm').hidden=false;$('odone').hidden=true;$('oerr').textContent='';tot()}
 $('oqty').oninput=tot;$('odl').onclick=()=>$('dl').click();
 const SB_URL='https://ojuvqzyhlaxzvlabbcbh.supabase.co',SB_KEY='sb_publishable_1nJccaOCNPsuQHUeyWzplg_uVN256tp';
 const newCode=()=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return 'AURA-'+(100000+a[0]%900000)};
+let TS=null,TT='';
+function mountTS(){if(TS!==null||!window.turnstile||!$('ts')||!$('ts').offsetParent)return;TS=turnstile.render('#ts',{sitekey:'0x4AAAAAAGk6y9egKVGmojGr',callback:t=>{TT=t},'expired-callback':()=>{TT=''},'error-callback':()=>{TT=''}})}
+setInterval(mountTS,500);
 async function saveOrder(row){
-for(let t=0;t<3;t++){
-const r=await fetch(SB_URL+'/rest/v1/orders',{method:'POST',headers:{'Content-Type':'application/json','apikey':SB_KEY,'Prefer':'return=minimal'},body:JSON.stringify(row)});
-if(r.ok)return true;
-if(r.status===409){row.order_code=newCode();continue}
-if(r.status===400&&row.design_svg){delete row.design_svg;continue}throw new Error('save failed '+r.status)}
-throw new Error('save failed')}
+const r=await fetch(SB_URL+'/functions/v1/place-order',{method:'POST',headers:{'Content-Type':'application/json','apikey':SB_KEY},body:JSON.stringify({...row,token:TT})});
+const j=await r.json().catch(()=>({}));
+if(!r.ok||!j.order_code){const e=new Error(j.error||'save failed');e.status=r.status;throw e}
+return j.order_code}
 let ORD='';
 const bad=(m,i)=>{$('oerr').textContent=m;$(i).focus()};
 $('opl').onclick=async()=>{const g=i=>$(i).value.trim();
@@ -348,13 +349,14 @@ if(!/^[6-9]\d{9}$/.test(g('ophone')))return bad('Enter a valid 10-digit mobile n
 if(g('oadr').length<6)return bad('Add your full address.','oadr');
 if(g('ocity').length<2)return bad('Add your city.','ocity');
 if(!/^\d{6}$/.test(g('opin')))return bad('Enter a 6-digit PIN code.','opin');
+if(!TT){$('oerr').textContent='Please complete the check above.';return}
 const q=qty(),v=PER[per],pay=document.querySelector('#opay input:checked').value,id=newCode();
 ORD=['Order '+id,q+' x AURA Keychain, '+v.c+' ('+v.s+'), colour '+base.toUpperCase(),'Name on keychain: '+$('n').value.trim(),'Total: '+INR(q*PRICE)+' ('+pay+')','Deliver to: '+g('oname')+', '+g('oadr')+', '+g('ocity')+' '+g('opin')+', phone '+g('ophone'),'QR page: '+profileURL()].join('\n');
 const btn=$('opl'),lbl=btn.textContent;btn.disabled=true;btn.textContent='Placing order...';$('oerr').textContent='';
 const hd={};Object.keys(U).forEach(k=>{const x=clean($(k).value);if(x)hd[k]=x});
 const sp=v.s.split(' \u00b7 ');
 const row={order_code:id,customer_name:g('oname'),phone:g('ophone'),address:g('oadr'),city:g('ocity'),pin_code:g('opin'),quantity:q,payment_method:pay,total_inr:q*PRICE,keychain_name:$('n').value.trim(),personality:v.c,plate_color:base.toUpperCase(),plate_style:sp[0],symbol:sp[1]||'',handles:hd,profile_url:profileURL(),design_svg:'<svg xmlns="http://www.w3.org/2000/svg" width="300" height="520" viewBox="0 0 300 520">'+art('g9')+'</svg>'};
-try{await saveOrder(row)}catch(e){btn.disabled=false;btn.textContent=lbl;$('oerr').textContent='Sorry, we could not place your order. Check your internet and try again.';return}
+try{row.order_code=await saveOrder(row)}catch(e){btn.disabled=false;btn.textContent=lbl;$('oerr').textContent=(e.status===403||e.status===400)&&e.message?e.message:'Sorry, we could not place your order. Check your internet and try again.';try{turnstile.reset(TS)}catch(x){}TT='';return}
 btn.disabled=false;btn.textContent=lbl;
 const id2=row.order_code;ORD=ORD.replace('Order '+id,'Order '+id2);
 $('odid').textContent=id2;$('odmsg').textContent=`Thank you, ${g('oname')}. Your ${v.c} keychain order is placed. Keep this order ID and copy the details below for your records.`;
