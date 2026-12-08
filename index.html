@@ -201,7 +201,7 @@ footer .wrap{align-items:center}@media(max-width:600px){footer .wrap{flex-direct
 <div class="two"><label>City<input id="ocity" autocomplete="address-level2" maxlength="40"></label><label>PIN code<input id="opin" inputmode="numeric" maxlength="6" autocomplete="postal-code"></label></div>
 <div><p style="font-size:14px;color:var(--mu);font-weight:500;margin-bottom:10px">Payment</p><div class="per" id="opay">
 <input type="radio" name="pay" id="pay0" value="Cash on delivery" checked><label for="pay0"><b>Cash on delivery</b><em>Pay when it arrives</em></label>
-<input type="radio" name="pay" id="pay1" value="UPI"><label for="pay1"><b>UPI</b><em>Pay by UPI</em></label></div></div>
+<input type="radio" name="pay" id="pay1" value="UPI"><label for="pay1"><b>UPI</b><em>We’ll contact you with the UPI details</em></label></div></div>
 </div></div>
 <div class="tot"><p>Total</p><span id="otot"></span></div>
 <div id="ts" style="min-height:65px;margin:4px 0 12px"></div><p class="err" id="oerr" role="alert"></p>
@@ -245,8 +245,8 @@ footer .wrap{align-items:center}@media(max-width:600px){footer .wrap{flex-direct
 <section class="sec" id="faq"><div class="wrap"><p class="eyebrow">Questions</p><h2>Before you order.</h2>
 <div class="faq">
 <details><summary>How does the QR work?</summary><p>Scan it with any phone camera. It opens a page with the social handles you chose, each one a button.</p></details>
-<details><summary>How long does delivery take?</summary><p>Delivery takes 7 to 10 days after you place your order.</p></details>
-<details><summary>How do I pay?</summary><p>Choose Cash on delivery or UPI when you order.</p></details>
+<details><summary>How long does delivery take?</summary><p>Delivery is free across India and takes 7 to 10 days after you place your order.</p></details>
+<details><summary>How do I pay?</summary><p>Choose Cash on delivery or UPI when you order. If you choose UPI, we’ll contact you on the number you give to share the payment details.</p></details>
 <details><summary>Can I cancel my order?</summary><p>Yes, within 24 hours of placing it. Message us on WhatsApp or email with your order ID.</p></details>
 <details><summary>What if my keychain is defective?</summary><p>We replace it or refund you. Message us with your order ID. See the <a href="policies.html#refunds" style="color:var(--ac);font-weight:700">Refund &amp; Shipping</a> page.</p></details>
 <details><summary>Can I change my handles after ordering?</summary><p>Not yet. Your handles are saved into the QR, so check them before you order.</p></details>
@@ -359,7 +359,7 @@ const row={order_code:id,customer_name:g('oname'),phone:g('ophone'),address:g('o
 try{row.order_code=await saveOrder(row)}catch(e){btn.disabled=false;btn.textContent=lbl;$('oerr').textContent=(e.status===403||e.status===400)&&e.message?e.message:'Sorry, we could not place your order. Check your internet and try again.';try{turnstile.reset(TS)}catch(x){}TT='';return}
 btn.disabled=false;btn.textContent=lbl;
 const id2=row.order_code;ORD=ORD.replace('Order '+id,'Order '+id2);
-$('odid').textContent=id2;$('odmsg').textContent=`Thank you, ${g('oname')}. Your ${v.c} keychain order is placed. Keep this order ID and copy the details below for your records.`;
+$('odid').textContent=id2;$('odmsg').textContent=`Thank you, ${g('oname')}. Your ${v.c} keychain order is placed.${pay==='UPI'?' We’ll contact you on '+g('ophone')+' to share the UPI payment details.':''} Keep this order ID and copy the details below for your records.`;
 $('odsum').innerHTML=`<dt>Items</dt><dd>${q} \u00d7 ${v.c} keychain</dd><dt>Total</dt><dd>${INR(q*PRICE)}</dd><dt>Payment</dt><dd>${esc(pay)}</dd><dt>Deliver to</dt><dd>${esc(g('oname'))}<br>${esc(g('oadr'))}<br>${esc(g('ocity'))} ${esc(g('opin'))}</dd>`;
 $('ocmsg').textContent='';$('ofm').hidden=true;$('odone').hidden=false;scrollTo(0,0)};
 $('ocopy').onclick=async()=>{try{await navigator.clipboard.writeText(ORD);$('ocmsg').textContent='Order details copied.'}catch(e){$('ocmsg').textContent='Could not copy. Take a screenshot of this page instead.'}};
