@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en" data-theme="dark"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Track your order · AURA Keychain</title>
+<title>Track your order · AURA</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f7f2ec;--card:#fffdfa;--tx:#2b2024;--mu:#5f5259;--line:#2b202424;--ac:#8e2a45;--ac2:#701c35;--on:#fff;--in:#f0e9df;--t3:#d8e3d4;--hf:'Fraunces',Georgia,serif;--bf:'DM Sans',system-ui,sans-serif}
@@ -28,7 +28,7 @@ li.now{color:var(--tx);font-weight:700}li.now::before{background:var(--ac);borde
 [hidden]{display:none!important}
 @media(max-width:600px){.wrap{width:calc(100% - 40px)}form,.res{padding:22px}.btn{width:100%}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body>
+</style><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%2020%20120%20106%22%3E%3Crect%20x%3D%220%22%20y%3D%2220%22%20width%3D%22120%22%20height%3D%22106%22%20rx%3D%2226%22%20fill%3D%22%230e0a0c%22/%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e6c07b%22%20stroke-linecap%3D%22round%22%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2273%22%20r%3D%2240%22%20stroke-width%3D%229%22%20stroke-dasharray%3D%22208%2043%22%20transform%3D%22rotate%28-50%2060%2073%29%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2273%22%20r%3D%2210%22%20fill%3D%22%23d2587a%22/%3E%3C/svg%3E"><link rel="stylesheet" href="theme-old.css"><link rel="stylesheet" href="chrome.css"><script>try{document.documentElement.dataset.theme=localStorage.getItem('aura-theme')||'dark'}catch(e){}</script><style>header{display:none!important}</style></head><body data-p="track">
 <header><div class="wrap"><a class="btn" href="index.html">&larr; Back to website</a></div></header>
 <main><div class="wrap">
 <h1>Track your order</h1><p class="mu">Enter your order ID and the mobile number you used when ordering.</p>
@@ -47,4 +47,4 @@ if(!r.ok)throw 0;const d=await r.json();if(!d.length){$('e').textContent='We cou
 const o=d[0],i=STEPS.findIndex(s=>s[0]===o.status),day=new Date(o.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
 $('r').innerHTML=`<h2>${esc(o.order_code)}</h2><p class="mu">${o.quantity} \u00d7 ${esc(o.personality||'AURA')} keychain \u00b7 ordered ${day}</p>`+(o.status==='cancelled'?'<p>This order was cancelled. If that\u2019s a surprise, message us.</p>':`<ol>${STEPS.map((s,k)=>`<li class="${k<i||o.status==='delivered'?'done':k===i?'now':''}">${s[1]}</li>`).join('')}</ol><p class="mu">Delivery takes 7 to 10 days after you order.</p>`)+'<p class="mu">Questions? <a href="policies.html#refunds" style="color:var(--ac);font-weight:700">See our policies</a> or WhatsApp +91 75400 08916.</p>';
 $('r').hidden=false}catch(x){$('e').textContent='Something went wrong. Please try again.'}finally{$('b').disabled=false}};
-</script></body></html>
+</script><script src="chrome.js"></script></body></html>
